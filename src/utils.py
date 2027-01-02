@@ -15,20 +15,20 @@ def save_object(file_path,obj):
   except Exception as e:
             raise custom_exceptation(e,sys)
 
-def evaluate_model(X,Y,X_test,Y_test,model):
+def evaluate_model(X,Y,X_test,Y_test,models):
      try:
         report={}
         for m in range(len(list(models))):
-          models=list(model.values())[m]
-          models.fit(X,Y)
+          model=list(models.values())[m]
+          model.fit(X,Y)
 
-          y_train_pred=models.predict(x_train)
-          y_test_pred=models.predict(x_test)
+          y_train_pred=model.predict(X)
+          y_test_pred=model.predict(X_test)
 
           train_model_score=r2_score(Y,y_train_pred)
           test_model_score=r2_score(Y_test,y_test_pred)
 
-          report[list(model.values())[m]]=test_model_score
+          report[list(models.keys())[m]]=test_model_score
         return report
-      except Exception as e:
+     except Exception as e:
                   raise custom_exceptation(e,sys)
